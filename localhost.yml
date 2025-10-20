@@ -1,0 +1,14 @@
+---
+- name: Test Ansible on localhost
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Ping localhost
+      ansible.builtin.ping:
+
+    - name: Create a test file
+      ansible.builtin.file:
+        path: /tmp/ansible_test.txt
+        state: touch

@@ -1,0 +1,11 @@
+---
+- name: Install nginx on remote server
+  hosts: webservers
+  become: yes
+  gather_facts: true
+
+  tasks:
+    - name: Ensure nginx is installed
+      ansible.builtin.package:
+        name: nginx
+        state: present
